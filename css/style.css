@@ -119,6 +119,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  overflow-x: clip;
 }
 
 body {
@@ -646,6 +648,8 @@ main {
 .code-sheet {
   position: relative;
   z-index: 1;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   background-color: var(--bg-paper);
   border: 1.25px solid var(--border-ink);
   border-radius: var(--radius-md);
@@ -673,7 +677,9 @@ main {
 
 .code-sheet-body {
   display: grid;
-  grid-template-columns: 2.6rem 1fr;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  min-inline-size: 0;
+  max-inline-size: 100%;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -684,6 +690,7 @@ main {
   background-position: 0 0.45rem;
   padding-block: 0.5rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .code-gutter {
@@ -767,11 +774,18 @@ main {
 }
 
 @media (max-width: 520px) {
+  .paperclip {
+    inset-inline-start: 4px;
+    inset-block-start: -22px;
+    inline-size: 30px;
+    block-size: 62px;
+  }
+
   .pencil-deco {
-    inset-inline-end: -10px;
-    inset-block-end: -34px;
-    inline-size: 26px;
-    transform: rotate(28deg);
+    inset-inline-end: 6px;
+    inset-block-end: -28px;
+    inline-size: 24px;
+    transform: rotate(22deg);
   }
 }
 
@@ -1094,6 +1108,13 @@ main {
   gap: 1.5rem;
 }
 
+.grid-2 > *,
+.grid-3 > *,
+.hero-grid > *,
+.about-grid > * {
+  min-inline-size: 0;
+}
+
 @media (min-width: 720px) {
   .grid-2 {
     grid-template-columns: repeat(2, 1fr);
@@ -1164,43 +1185,53 @@ main {
   font-size: 0.9rem;
 }
 
-/* Stack Cards & Meter */
+/* Stack Cards (with official SVG brand logos, lifted on press) */
 .stack-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  text-align: start;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
   cursor: pointer;
   inline-size: 100%;
+  padding: 1.4rem 1.15rem;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.stack-card:active {
+  transform: translateY(-4px) scale(1.01);
 }
 
 .stack-card[aria-pressed="true"] {
+  transform: translateY(-7px);
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px var(--accent-blue-soft), var(--shadow-paper);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft), var(--shadow-lift);
 }
 
-.stack-meter {
-  block-size: 8px;
-  inline-size: 100%;
-  border-radius: 999px;
-  background: var(--bg-paper-alt);
-  overflow: hidden;
-  border: 1px solid var(--border-ink);
+.stack-logo {
+  inline-size: 52px;
+  block-size: 52px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.22s ease;
 }
 
-.stack-meter > span {
-  display: block;
-  block-size: 100%;
-  background: var(--accent-blue);
-  border-radius: 999px;
+.stack-card[aria-pressed="true"] .stack-logo,
+.stack-card:hover .stack-logo {
+  transform: scale(1.08);
 }
 
-.stack-card[data-stack="node"] .stack-meter > span { background: #3c873a; }
-.stack-card[data-stack="js"] .stack-meter > span { background: #d4a017; }
-.stack-card[data-stack="laravel"] .stack-meter > span { background: #e04638; }
-.stack-card[data-stack="php"] .stack-meter > span { background: #5a6ab0; }
-.stack-card[data-stack="python"] .stack-meter > span { background: #3776ab; }
+.stack-logo svg {
+  inline-size: 48px;
+  block-size: 48px;
+}
+
+.stack-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
 
 /* Table */
 .table-wrap {
@@ -1289,15 +1320,18 @@ main {
 .contact-icon {
   display: grid;
   place-items: center;
-  inline-size: 2.85rem;
-  block-size: 2.85rem;
-  border-radius: var(--radius-sm);
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
   flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
-.contact-icon--wa { background: #dcfce7; color: #166534; }
-.contact-icon--tg { background: #e0f2fe; color: #0369a1; }
-.contact-icon--tt { background: #f3e8ff; color: #1e1b2e; }
+.contact-icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
 
 /* Native Modal Dialog for Code Preview */
 dialog.code-dialog {

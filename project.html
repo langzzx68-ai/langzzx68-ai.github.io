@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -13,11 +13,11 @@
     } catch {}
   </script>
   <title>Project — langzzx</title>
-  <meta name="description" content="Kumpulan mini project dan snippet backend buatan langzzx menggunakan Node.js, JavaScript, Laravel, PHP, dan Python.">
+  <meta name="description" content="Project backend buatan langzzx: anime-stream.js menggunakan Node.js dan JavaScript.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect x=%276%27 y=%274%27 width=%2724%27 height=%2728%27 rx=%274%27 fill=%27%232a56b5%27/%3E%3Cpath d=%27M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10%27 stroke=%27%23fde68a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='6' y='4' width='24' height='28' rx='4' fill='%232a56b5'/%3E%3Cpath d='M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10' stroke='%23fde68a' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -70,137 +70,45 @@
   <main>
     <div class="container">
       <h1 class="page-title">Koleksi <span class="hl">Project</span></h1>
-      <p class="lead">Kumpulan eksperimen backend, API, dan bot sederhana yang saya buat untuk latihan dan berbagi kode.</p>
+      <p class="lead">Project yang sedang aktif dikembangkan oleh <strong>langzzx</strong>. Project lainnya menyusul!</p>
 
       <!-- Search + Filter Bar -->
       <div class="search-bar" style="margin-top: 1.25rem;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--text-subtle); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-        <input id="project-search" type="search" placeholder="Filter nama project atau teknologi..." aria-label="Cari project">
+        <input id="project-search" type="search" placeholder="Cari project..." aria-label="Cari project">
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter berdasarkan bahasa">
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
         <button type="button" class="filter-btn" data-filter="node" aria-pressed="false">Node.js</button>
-        <button type="button" class="filter-btn" data-filter="laravel" aria-pressed="false">Laravel / PHP</button>
-        <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
       </div>
 
       <!-- Project Cards Grid -->
       <div id="project-grid" class="grid-2">
-        <!-- Project 1 -->
-        <article class="code-sheet paper-card--interactive reveal" data-category="node" data-lang="Node.js (ESM)" data-desc="Plugin handler modular untuk bot WhatsApp dengan command parser sederhana." data-search="wa bot plugin whatsapp node javascript esm">
+        <article class="code-sheet paper-card--interactive reveal" data-category="node" data-lang="Node.js (ESM)" data-desc="Modul backend sederhana untuk mengambil daftar episode dan link streaming anime." data-search="anime stream streaming js node javascript api esm">
           <div class="tape tape--left" aria-hidden="true"></div>
           <div class="code-sheet-header">
-            <h2 class="code-filename"><span class="hl">wa-plugin.js</span></h2>
-            <button type="button" class="btn btn--ghost" data-copy-target="p1-code" data-copy-label="wa-plugin.js disalin!">
+            <h2 class="code-filename"><span class="hl">anime-stream.js</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p1-code" data-copy-label="anime-stream.js disalin!">
               <span class="copy-text">Salin</span>
             </button>
           </div>
           <div class="code-sheet-body">
-            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-            <pre id="p1-code" class="code-pre"><span class="tok-kw">export default</span> {
-  command: [<span class="tok-str">'ping'</span>, <span class="tok-str">'status'</span>],
-  <span class="tok-kw">async</span> <span class="tok-fn">handler</span>(ctx) {
-    <span class="tok-kw">await</span> ctx.<span class="tok-fn">reply</span>(<span class="tok-str">'Bot aktif — langzzx ✓'</span>);
-  }
-};</pre>
-          </div>
-          <div class="code-sheet-footer">
-            <span class="lang-pill"><span class="lang-dot lang-dot--node">JS</span> Node.js · Bot</span>
-            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="code-sheet paper-card--interactive reveal" data-category="node" data-lang="Node.js / Express" data-desc="Starter REST API ringan lengkap dengan JSON response konsisten dan health check." data-search="rest api express starter node javascript json">
-          <div class="tape tape--right" aria-hidden="true"></div>
-          <div class="code-sheet-header">
-            <h2 class="code-filename"><span class="hl hl--blue">rest-api.js</span></h2>
-            <button type="button" class="btn btn--ghost" data-copy-target="p2-code" data-copy-label="rest-api.js disalin!">
-              <span class="copy-text">Salin</span>
-            </button>
-          </div>
-          <div class="code-sheet-body">
-            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-            <pre id="p2-code" class="code-pre">app.<span class="tok-fn">get</span>(<span class="tok-str">'/api/profile'</span>, (req, res) => {
-  res.<span class="tok-fn">json</span>({
-    author: <span class="tok-str">'langzzx'</span>,
-    uptime: process.<span class="tok-fn">uptime</span>()
-  });
-});</pre>
-          </div>
-          <div class="code-sheet-footer">
-            <span class="lang-pill"><span class="lang-dot lang-dot--js">JS</span> JavaScript · API</span>
-            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="code-sheet paper-card--interactive reveal" data-category="laravel" data-lang="Laravel / PHP" data-desc="Endpoint API CRUD sederhana untuk mencatat produk dan stok kasir dengan validasi." data-search="laravel php api crud kasir inventory controller">
-          <div class="tape" aria-hidden="true"></div>
-          <div class="code-sheet-header">
-            <h2 class="code-filename"><span class="hl hl--green">KasirApi.php</span></h2>
-            <button type="button" class="btn btn--ghost" data-copy-target="p3-code" data-copy-label="KasirApi.php disalin!">
-              <span class="copy-text">Salin</span>
-            </button>
-          </div>
-          <div class="code-sheet-body">
-            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-            <pre id="p3-code" class="code-pre"><span class="tok-kw">public function</span> <span class="tok-fn">store</span>(Request $req) {
-  $data = $req-><span class="tok-fn">validate</span>([
-    <span class="tok-str">'nama'</span> => <span class="tok-str">'required|string'</span>,
-    <span class="tok-str">'harga'</span> => <span class="tok-str">'required|integer'</span>,
-  ]);
-  <span class="tok-kw">return</span> response()-><span class="tok-fn">json</span>($data, <span class="tok-num">201</span>);
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+            <pre id="p1-code" class="code-pre"><span class="tok-kw">export async function</span> <span class="tok-fn">getStream</span>(slug, ep = <span class="tok-num">1</span>) {
+  <span class="tok-kw">const</span> url = <span class="tok-str">`/api/anime/\${slug}/ep-\${ep}`</span>;
+  <span class="tok-kw">const</span> res = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(url);
+  <span class="tok-kw">if</span> (!res.ok) <span class="tok-kw">throw new</span> <span class="tok-fn">Error</span>(<span class="tok-str">'Episode tidak ditemukan'</span>);
+  <span class="tok-kw">const</span> data = <span class="tok-kw">await</span> res.<span class="tok-fn">json</span>();
+  <span class="tok-kw">return</span> {
+    title: data.title,
+    episode: ep,
+    streamUrl: data.source
+  };
 }</pre>
           </div>
           <div class="code-sheet-footer">
-            <span class="lang-pill"><span class="lang-dot lang-dot--laravel">LV</span> Laravel · Backend</span>
-            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="code-sheet paper-card--interactive reveal" data-category="python" data-lang="Python" data-desc="Utility script Python untuk mengambil dan memformat data JSON dari endpoint publik." data-search="python scraper json api automation requests">
-          <div class="tape tape--left" aria-hidden="true"></div>
-          <div class="code-sheet-header">
-            <h2 class="code-filename"><span class="hl">fetcher.py</span></h2>
-            <button type="button" class="btn btn--ghost" data-copy-target="p4-code" data-copy-label="fetcher.py disalin!">
-              <span class="copy-text">Salin</span>
-            </button>
-          </div>
-          <div class="code-sheet-body">
-            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-            <pre id="p4-code" class="code-pre"><span class="tok-kw">import</span> urllib.request, json
-
-<span class="tok-kw">def</span> <span class="tok-fn">get_json</span>(url: str) -> dict:
-    <span class="tok-kw">with</span> urllib.request.<span class="tok-fn">urlopen</span>(url) <span class="tok-kw">as</span> r:
-        <span class="tok-kw">return</span> json.<span class="tok-fn">loads</span>(r.<span class="tok-fn">read</span>().<span class="tok-fn">decode</span>())</pre>
-          </div>
-          <div class="code-sheet-footer">
-            <span class="lang-pill"><span class="lang-dot lang-dot--py">PY</span> Python · Script</span>
-            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="code-sheet paper-card--interactive reveal" data-category="laravel" data-lang="PHP" data-desc="Helper native PHP untuk memverifikasi signature HMAC token webhook dengan aman." data-search="php webhook hmac token security native">
-          <div class="tape tape--right" aria-hidden="true"></div>
-          <div class="code-sheet-header">
-            <h2 class="code-filename"><span class="hl hl--blue">webhook.php</span></h2>
-            <button type="button" class="btn btn--ghost" data-copy-target="p5-code" data-copy-label="webhook.php disalin!">
-              <span class="copy-text">Salin</span>
-            </button>
-          </div>
-          <div class="code-sheet-body">
-            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-            <pre id="p5-code" class="code-pre"><span class="tok-kw">function</span> <span class="tok-fn">verifySig</span>(<span class="tok-kw">string</span> $body, <span class="tok-kw">string</span> $sig, <span class="tok-kw">string</span> $key): <span class="tok-kw">bool</span> {
-  $hash = <span class="tok-fn">hash_hmac</span>(<span class="tok-str">'sha256'</span>, $body, $key);
-  <span class="tok-kw">return</span> <span class="tok-fn">hash_equals</span>($hash, $sig);
-}</pre>
-          </div>
-          <div class="code-sheet-footer">
-            <span class="lang-pill"><span class="lang-dot lang-dot--php">PHP</span> PHP · Security</span>
+            <span class="lang-pill"><span class="lang-dot lang-dot--node">JS</span> Node.js · API</span>
             <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
           </div>
         </article>
