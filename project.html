@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Project — langzzx</title>
+  <meta name="description" content="Kumpulan mini project dan snippet backend buatan langzzx menggunakan Node.js, JavaScript, Laravel, PHP, dan Python.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect x=%276%27 y=%274%27 width=%2724%27 height=%2728%27 rx=%274%27 fill=%27%232a56b5%27/%3E%3Cpath d=%27M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10%27 stroke=%27%23fde68a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="langzzx home">
+        <svg class="logo-book" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="24" height="28" rx="4" fill="#2a56b5" transform="rotate(-6 18 18)"/>
+          <rect x="8" y="6" width="20" height="24" rx="2.5" fill="#1e3f8a" transform="rotate(-6 18 18)"/>
+          <path d="M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 18 18)"/>
+          <rect x="4" y="9" width="4" height="3" rx="1.5" fill="#1c2331"/>
+          <rect x="4.5" y="16" width="4" height="3" rx="1.5" fill="#1c2331"/>
+          <rect x="5" y="23" width="4" height="3" rx="1.5" fill="#1c2331"/>
+        </svg>
+        <span>lang<span class="logo-accent">zzx</span></span>
+        <span class="verified-badge" title="Akun Terverifikasi">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+          <span class="sr-only">Terverifikasi</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema warna" title="Ganti tema">
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="project.html" aria-current="page">Project</a></li>
+            <li><a href="stack.html">Stack</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">Koleksi <span class="hl">Project</span></h1>
+      <p class="lead">Kumpulan eksperimen backend, API, dan bot sederhana yang saya buat untuk latihan dan berbagi kode.</p>
+
+      <!-- Search + Filter Bar -->
+      <div class="search-bar" style="margin-top: 1.25rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--text-subtle); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input id="project-search" type="search" placeholder="Filter nama project atau teknologi..." aria-label="Cari project">
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter berdasarkan bahasa">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" class="filter-btn" data-filter="node" aria-pressed="false">Node.js</button>
+        <button type="button" class="filter-btn" data-filter="laravel" aria-pressed="false">Laravel / PHP</button>
+        <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div id="project-grid" class="grid-2">
+        <!-- Project 1 -->
+        <article class="code-sheet paper-card--interactive reveal" data-category="node" data-lang="Node.js (ESM)" data-desc="Plugin handler modular untuk bot WhatsApp dengan command parser sederhana." data-search="wa bot plugin whatsapp node javascript esm">
+          <div class="tape tape--left" aria-hidden="true"></div>
+          <div class="code-sheet-header">
+            <h2 class="code-filename"><span class="hl">wa-plugin.js</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p1-code" data-copy-label="wa-plugin.js disalin!">
+              <span class="copy-text">Salin</span>
+            </button>
+          </div>
+          <div class="code-sheet-body">
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <pre id="p1-code" class="code-pre"><span class="tok-kw">export default</span> {
+  command: [<span class="tok-str">'ping'</span>, <span class="tok-str">'status'</span>],
+  <span class="tok-kw">async</span> <span class="tok-fn">handler</span>(ctx) {
+    <span class="tok-kw">await</span> ctx.<span class="tok-fn">reply</span>(<span class="tok-str">'Bot aktif — langzzx ✓'</span>);
+  }
+};</pre>
+          </div>
+          <div class="code-sheet-footer">
+            <span class="lang-pill"><span class="lang-dot lang-dot--node">JS</span> Node.js · Bot</span>
+            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="code-sheet paper-card--interactive reveal" data-category="node" data-lang="Node.js / Express" data-desc="Starter REST API ringan lengkap dengan JSON response konsisten dan health check." data-search="rest api express starter node javascript json">
+          <div class="tape tape--right" aria-hidden="true"></div>
+          <div class="code-sheet-header">
+            <h2 class="code-filename"><span class="hl hl--blue">rest-api.js</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p2-code" data-copy-label="rest-api.js disalin!">
+              <span class="copy-text">Salin</span>
+            </button>
+          </div>
+          <div class="code-sheet-body">
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <pre id="p2-code" class="code-pre">app.<span class="tok-fn">get</span>(<span class="tok-str">'/api/profile'</span>, (req, res) => {
+  res.<span class="tok-fn">json</span>({
+    author: <span class="tok-str">'langzzx'</span>,
+    uptime: process.<span class="tok-fn">uptime</span>()
+  });
+});</pre>
+          </div>
+          <div class="code-sheet-footer">
+            <span class="lang-pill"><span class="lang-dot lang-dot--js">JS</span> JavaScript · API</span>
+            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="code-sheet paper-card--interactive reveal" data-category="laravel" data-lang="Laravel / PHP" data-desc="Endpoint API CRUD sederhana untuk mencatat produk dan stok kasir dengan validasi." data-search="laravel php api crud kasir inventory controller">
+          <div class="tape" aria-hidden="true"></div>
+          <div class="code-sheet-header">
+            <h2 class="code-filename"><span class="hl hl--green">KasirApi.php</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p3-code" data-copy-label="KasirApi.php disalin!">
+              <span class="copy-text">Salin</span>
+            </button>
+          </div>
+          <div class="code-sheet-body">
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <pre id="p3-code" class="code-pre"><span class="tok-kw">public function</span> <span class="tok-fn">store</span>(Request $req) {
+  $data = $req-><span class="tok-fn">validate</span>([
+    <span class="tok-str">'nama'</span> => <span class="tok-str">'required|string'</span>,
+    <span class="tok-str">'harga'</span> => <span class="tok-str">'required|integer'</span>,
+  ]);
+  <span class="tok-kw">return</span> response()-><span class="tok-fn">json</span>($data, <span class="tok-num">201</span>);
+}</pre>
+          </div>
+          <div class="code-sheet-footer">
+            <span class="lang-pill"><span class="lang-dot lang-dot--laravel">LV</span> Laravel · Backend</span>
+            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="code-sheet paper-card--interactive reveal" data-category="python" data-lang="Python" data-desc="Utility script Python untuk mengambil dan memformat data JSON dari endpoint publik." data-search="python scraper json api automation requests">
+          <div class="tape tape--left" aria-hidden="true"></div>
+          <div class="code-sheet-header">
+            <h2 class="code-filename"><span class="hl">fetcher.py</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p4-code" data-copy-label="fetcher.py disalin!">
+              <span class="copy-text">Salin</span>
+            </button>
+          </div>
+          <div class="code-sheet-body">
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+            <pre id="p4-code" class="code-pre"><span class="tok-kw">import</span> urllib.request, json
+
+<span class="tok-kw">def</span> <span class="tok-fn">get_json</span>(url: str) -> dict:
+    <span class="tok-kw">with</span> urllib.request.<span class="tok-fn">urlopen</span>(url) <span class="tok-kw">as</span> r:
+        <span class="tok-kw">return</span> json.<span class="tok-fn">loads</span>(r.<span class="tok-fn">read</span>().<span class="tok-fn">decode</span>())</pre>
+          </div>
+          <div class="code-sheet-footer">
+            <span class="lang-pill"><span class="lang-dot lang-dot--py">PY</span> Python · Script</span>
+            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="code-sheet paper-card--interactive reveal" data-category="laravel" data-lang="PHP" data-desc="Helper native PHP untuk memverifikasi signature HMAC token webhook dengan aman." data-search="php webhook hmac token security native">
+          <div class="tape tape--right" aria-hidden="true"></div>
+          <div class="code-sheet-header">
+            <h2 class="code-filename"><span class="hl hl--blue">webhook.php</span></h2>
+            <button type="button" class="btn btn--ghost" data-copy-target="p5-code" data-copy-label="webhook.php disalin!">
+              <span class="copy-text">Salin</span>
+            </button>
+          </div>
+          <div class="code-sheet-body">
+            <div class="code-gutter" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+            <pre id="p5-code" class="code-pre"><span class="tok-kw">function</span> <span class="tok-fn">verifySig</span>(<span class="tok-kw">string</span> $body, <span class="tok-kw">string</span> $sig, <span class="tok-kw">string</span> $key): <span class="tok-kw">bool</span> {
+  $hash = <span class="tok-fn">hash_hmac</span>(<span class="tok-str">'sha256'</span>, $body, $key);
+  <span class="tok-kw">return</span> <span class="tok-fn">hash_equals</span>($hash, $sig);
+}</pre>
+          </div>
+          <div class="code-sheet-footer">
+            <span class="lang-pill"><span class="lang-dot lang-dot--php">PHP</span> PHP · Security</span>
+            <button type="button" class="btn btn--ghost" data-preview>Buka kode ↗</button>
+          </div>
+        </article>
+      </div>
+
+      <p id="project-empty" class="paper-card mt-3 hidden" style="text-align: center;">
+        Belum ada project yang cocok dengan pencarianmu. Coba kata kunci lain!
+      </p>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog for Code Preview -->
+  <dialog id="code-dialog" class="code-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="dialog-title" class="code-filename" style="margin:0;">snippet</h2>
+        <p id="dialog-desc" class="small muted mb-0"></p>
+      </div>
+      <button id="dialog-close" type="button" class="btn btn--outline btn--sm" aria-label="Tutup preview">Tutup ✕</button>
+    </div>
+    <div class="dialog-body">
+      <pre id="dialog-code" class="code-pre" style="background: var(--bg-page); border: 1px solid var(--border-ink); border-radius: 8px; padding: 1rem; overflow-x: auto;"></pre>
+      <div class="mt-2" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <span id="dialog-lang" class="small muted"></span>
+        <button id="dialog-copy" type="button" class="btn btn--primary btn--sm" data-copy-label="Kode disalin!">Salin Kode</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:0.35rem;">
+        <span>© 2027 <strong>langzzx</strong></span>
+        <span class="verified-badge verified-badge--sm" title="Verified">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6282372884351" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://t.me/Myislangzzx" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.tiktok.com/@langzzx4u" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>About — langzzx</title>
+  <meta name="description" content="Kenalan lebih dekat dengan langzzx, programmer pemula yang fokus ke backend development.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect x=%276%27 y=%274%27 width=%2724%27 height=%2728%27 rx=%274%27 fill=%27%232a56b5%27/%3E%3Cpath d=%27M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10%27 stroke=%27%23fde68a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html" aria-label="langzzx home">
+        <svg class="logo-book" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="24" height="28" rx="4" fill="#2a56b5" transform="rotate(-6 18 18)"/>
+          <rect x="8" y="6" width="20" height="24" rx="2.5" fill="#1e3f8a" transform="rotate(-6 18 18)"/>
+          <path d="M15 15l-3.5 3.5L15 22M21 15l3.5 3.5L21 22M19.2 13.5l-2.4 10" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 18 18)"/>
+          <rect x="4" y="9" width="4" height="3" rx="1.5" fill="#1c2331"/>
+          <rect x="4.5" y="16" width="4" height="3" rx="1.5" fill="#1c2331"/>
+          <rect x="5" y="23" width="4" height="3" rx="1.5" fill="#1c2331"/>
+        </svg>
+        <span>lang<span class="logo-accent">zzx</span></span>
+        <span class="verified-badge" title="Akun Terverifikasi">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+          <span class="sr-only">Terverifikasi</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema warna" title="Ganti tema">
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+        </button>
+
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="project.html">Project</a></li>
+            <li><a href="stack.html">Stack</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">Tentang <span class="hl">langzzx</span></h1>
+      <p class="lead">Catatan singkat tentang siapa saya, apa yang sedang dipelajari, dan cara saya membangun sesuatu di balik layar.</p>
+
+      <section class="about-grid">
+        <!-- Taped Polaroid Photo -->
+        <figure class="profile-polaroid reveal" style="margin: 0 auto;">
+          <div class="tape" aria-hidden="true"></div>
+          <img src="assets/profile.jpg" alt="Foto profil manga langzzx">
+          <figcaption>
+            <span>langzzx</span>
+            <span class="verified-badge verified-badge--sm" title="Verified">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- Bio + whoami.php -->
+        <div class="reveal">
+          <article class="paper-card">
+            <h2 class="section-title" style="margin-bottom: 0.5rem;">Halo, salam kenal! 👋</h2>
+            <p class="mb-0">
+              Saya <strong>langzzx</strong>, seorang <strong>programmer pemula</strong> asal Indonesia yang paling suka ngulik sisi <strong>backend</strong> — mulai dari merancang endpoint API, bikin plugin &amp; bot otomatis, mengolah data, sampai belajar arsitektur MVC dengan Laravel.
+            </p>
+            <p class="mt-2 mb-0 muted">
+              Walau masih terus belajar, saya senang bikin kode yang mudah dibaca, rapi, dan langsung berguna buat orang lain.
+            </p>
+            <div class="chip-row">
+              <span class="chip chip--blue">Backend Focus</span>
+              <span class="chip chip--green">Open to Learn</span>
+              <span class="chip chip--yellow">Indonesia</span>
+            </div>
+          </article>
+
+          <div class="paper-stack mt-3">
+            <div class="tape tape--right" aria-hidden="true"></div>
+            <article class="code-sheet">
+              <div class="code-sheet-header">
+                <span class="code-filename"><span class="hl hl--blue">whoami.php</span></span>
+                <button type="button" class="btn btn--ghost" data-copy-target="about-code-pre" data-copy-label="whoami.php disalin!">
+                  <span class="copy-text">Salin</span>
+                </button>
+              </div>
+              <div class="code-sheet-body">
+                <div class="code-gutter" aria-hidden="true">
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                </div>
+                <pre id="about-code-pre" class="code-pre"><span class="tok-cm">&lt;?php</span>
+<span class="tok-kw">return</span> [
+  <span class="tok-str">'nama'</span>     => <span class="tok-str">'langzzx'</span>,
+  <span class="tok-str">'status'</span>   => <span class="tok-str">'Programmer Pemula'</span>,
+  <span class="tok-str">'fokus'</span>    => <span class="tok-str">'Backend / API / Bot'</span>,
+  <span class="tok-str">'whatsapp'</span> => <span class="tok-str">'+62 823 7288 4351'</span>,
+  <span class="tok-str">'telegram'</span> => <span class="tok-str">'@Myislangzzx'</span>,
+];</pre>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Learning Journey -->
+      <section class="mt-4 reveal">
+        <h2 class="section-title">Perjalanan Belajar</h2>
+        <ul class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Dasar JavaScript &amp; Logika Pemrograman</strong>
+              <p class="small muted mb-0 mt-1">Belajar variabel, fungsi, async/await, manipulasi JSON, dan cara kerja HTTP request.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Node.js, Bot &amp; REST API</strong>
+              <p class="small muted mb-0 mt-1">Membangun plugin WhatsApp bot, scraper ringan, dan endpoint API dengan struktur modular.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>PHP &amp; Laravel Framework</strong>
+              <p class="small muted mb-0 mt-1">Memahami routing, controller, validasi request, dan dasar pengelolaan database relasional.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-check" aria-hidden="true">→</span>
+            <div>
+              <strong>Python untuk Otomatisasi &amp; Scripting</strong>
+              <p class="small muted mb-0 mt-1">Sedang memperdalam script scraping, automasi tugas harian, dan API cepat dengan Python.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:0.35rem;">
+        <span>© 2027 <strong>langzzx</strong></span>
+        <span class="verified-badge verified-badge--sm" title="Verified">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6282372884351" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://t.me/Myislangzzx" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.tiktok.com/@langzzx4u" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
